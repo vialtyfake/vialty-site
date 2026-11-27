@@ -34,3 +34,6 @@ tmp/
 temp/   
 .vercel
 .env*.local
+
+# Local AI guides
+.design-language.md

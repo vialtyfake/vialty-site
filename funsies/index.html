@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" sizes="167x167" href="/images/main/apple-touch-icon-167.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/main/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0e0e04">
+    <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -20,744 +20,1533 @@
     <title>Funsies — VIALTY</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg:      #0c0c0c;
-            --surface: #141414;
-            --sur2:    #1c1c1c;
-            --border:  rgba(255,255,255,0.08);
-            --brd2:    rgba(255,255,255,0.13);
-            --text:    #f0f0f0;
-            --muted:   #5a5a5a;
-            --muted2:  #888;
-            --accent:  #e0e0e0;
-            --duo-a:   #ffffff;
-            --duo-b:   #ffffff;
-            --accent-2:#22d3ee;
-            --accent-3:#ff3838; 
+            --bg:        #050505;
+            --surface:   #0a0a0a;
+            --surface-2: #111111;
+            --border:    #1e1e1e;
+            --border-hi: #3a3a3a;
+            --text:      #f2f2f2;
+            --muted:     #666666;
+            --muted-hi:  #9a9a9a;
+            --accent:    #ffffff;
+            --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+            --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-        html { scroll-behavior: smooth; }
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0;
+        }
+
+        html {
+            background: var(--bg);
+        }
+
         body {
-            background: var(--bg); color: var(--text);
-            font-family: 'Space Mono', monospace;
-            min-height: 100vh; overflow-x: hidden;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Fixed Background Container */
-        .bg-container {
+        /* ── DARK-GREY "+" PATTERN BACKGROUND ── */
+        .bg-grid {
             position: fixed;
             inset: 0;
-            z-index: -2;
+            z-index: 0;
             pointer-events: none;
-            background-color: var(--bg);
-            background-image:
-                radial-gradient(ellipse 55% 45% at 12% 8%, rgba(34,211,238,0.07), transparent 65%),
-                radial-gradient(ellipse 50% 45% at 88% 92%, rgba(255,56,56,0.055), transparent 65%),
-                radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 26px 26px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath fill='%23212121' d='M23 19h1v9h-1zM19 23h9v1h-9z'/%3E%3C/svg%3E");
+            background-size: 48px 48px;
+            background-position: center top;
         }
 
-        /* ── NAV ─── */
+        /* ── NAVIGATION ── */
         nav {
-            position: fixed; top:0; left:0; right:0; z-index:200;
-            height: 60px; display: flex; align-items: center;
-            justify-content: space-between; padding: 0 2.5rem;
-            background: rgba(12,12,12,0.88);
-            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            background: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border);
-            will-change: transform; transform: translateZ(0);
         }
-        .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1rem; letter-spacing:0.06em; color:var(--text); text-decoration:none; transition:color .15s; }
-        .logo:hover { color: var(--accent-3); }
-        .logo em { color:var(--duo-a); font-style:normal; }
-        .nav-links { list-style:none; display:flex; gap:0.2rem; }
-        .nav-links a { display:block; color:var(--muted2); text-decoration:none; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; padding:0.4rem 0.9rem; border-radius:5px; border:1px solid transparent; transition:color .15s, background .15s, border-color .15s, transform .15s; }
-        .nav-links a:hover { color:var(--text); background:var(--sur2); border-color:var(--border); transform:translateY(-1px); }
-        .nav-links a:active { transform:translateY(0) scale(.97); }
-        .nav-links a.active { color:var(--duo-a); }
 
-        /* ── PAGE HEADER ─── */
-        .page-header { position:relative; z-index:1; padding:8.5rem 2rem 3rem; max-width:1000px; margin:0 auto; }
-        .page-eyebrow { font-size:0.66rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--duo-a); margin-bottom:0.9rem; opacity:0; animation:up .55s ease forwards .1s; }
-        .page-header h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2.4rem,6vw,4rem); line-height:1; letter-spacing:-0.02em; opacity:0; animation:up .65s ease forwards .2s; }
-        .page-header p { color:var(--muted2); font-size:0.83rem; margin-top:0.9rem; opacity:0; animation:up .65s ease forwards .32s; }
-
-        /* ── CONTENT / SECTIONS ─── */
-        .content { position:relative; z-index:1; max-width:1000px; margin:0 auto; padding:0 2rem 2rem; display:flex; flex-direction:column; gap:4rem; }
-        .section-header { display:flex; align-items:baseline; gap:1rem; margin-bottom:1.4rem; flex-wrap:wrap; }
-        .section-label { font-size:.63rem; letter-spacing:.25em; text-transform:uppercase; color:var(--duo-a); }
-        .section-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1.3rem,3vw,1.8rem); letter-spacing:-.02em; }
-        .section-count { font-size:.6rem; color:var(--muted); letter-spacing:.1em; margin-left:auto; }
-
-        /* ── SCROLL REVEAL ─── */
-        .reveal { opacity:0; transform:translateY(20px); transition:opacity .5s ease, transform .5s cubic-bezier(.22,1,.36,1); }
-        .reveal.visible { opacity:1; transform:translateY(0); }
-
-        /* ══════════════════════════════════════════════════════
-           STAR GLINT — applied to .top-pick elements
-           JS injects <span class="stars"> with individual <i> stars.
-           Each star is a tiny cross shape with randomised position,
-           delay, and duration — pure CSS animation, zero JS per frame.
-        ══════════════════════════════════════════════════════ */
-        .top-pick { position: relative; overflow: visible !important; }
-
-        .stars { position:absolute; inset:0; pointer-events:none; z-index:10; overflow:hidden; border-radius:inherit; }
-
-        .stars i {
-            position: absolute;
-            display: block;
-            width: var(--sz, 6px);
-            height: var(--sz, 6px);
-            opacity: 0;
-            animation: star-twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
-            will-change: opacity, transform;
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.14em;
+            color: var(--text);
+            text-decoration: none;
         }
-        /* cross shape via two rotated pseudo-elements */
-        .stars i::before,
-        .stars i::after {
+
+        .logo-mark {
+            width: 10px;
+            height: 10px;
+            border: 1px solid var(--accent);
+            display: inline-block;
+            transition: transform 0.35s var(--ease-out), background-color 0.2s var(--ease-out);
+        }
+
+        .logo:hover .logo-mark {
+            transform: rotate(90deg);
+            background-color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--muted-hi);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-weight: 500;
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 0.44rem 0.9rem;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            overflow: hidden;
+            transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), transform 0.15s var(--ease-out);
+        }
+
+        .nav-link::before {
             content: '';
             position: absolute;
-            background: var(--star-color, white);
-            border-radius: 2px;
-        }
-        .stars i::before { width:100%; height:2px; top:50%; left:0; transform:translateY(-50%); }
-        .stars i::after  { width:2px; height:100%; left:50%; top:0; transform:translateX(-50%); }
-
-        @keyframes star-twinkle {
-            0%          { opacity:0;    transform:scale(0) rotate(0deg);   }
-            30%         { opacity:.85;  transform:scale(1) rotate(20deg);  }
-            55%         { opacity:.55;  transform:scale(.8) rotate(35deg); }
-            75%         { opacity:.9;   transform:scale(1.1) rotate(20deg);}
-            100%        { opacity:0;    transform:scale(0) rotate(45deg);  }
+            inset: 0;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s var(--ease-out);
+            z-index: 0;
         }
 
-        /* ══════════════════════════════════════════════════════
-           SHARED CARD + ROW STYLES (reused by Roblox & Non-Roblox)
-        ══════════════════════════════════════════════════════ */
-        .games-top { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-bottom:1rem; }
+        .nav-link span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .nav-link:hover {
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+        .nav-link:hover::before {
+            transform: scaleX(1);
+        }
+
+        .nav-link:active {
+            transform: translateY(1px);
+        }
+
+        /* ── MAIN WORKSPACE ── */
+        main {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2.25rem 1.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* ── PRIMARY SQUARE SHELLS & CORNER TICKS ── */
+        .shell {
+            position: relative;
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(12px);
+            animation: enter 0.55s var(--ease-out) forwards;
+            transition: border-color 0.3s var(--ease-out);
+        }
+
+        .shell:nth-of-type(1) { animation-delay: 0.04s; }
+        .shell:nth-of-type(2) { animation-delay: 0.12s; }
+        .shell:nth-of-type(3) { animation-delay: 0.2s; }
+
+        .shell:hover {
+            border-color: var(--border-hi);
+        }
+
+        .corner-tl,
+        .corner-tr,
+        .corner-bl,
+        .corner-br {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            pointer-events: none;
+            z-index: 4;
+            transition: border-color 0.3s var(--ease-out);
+        }
+
+        .corner-tl { top: -1px; left: -1px; border-top: 1px solid var(--muted); border-left: 1px solid var(--muted); }
+        .corner-tr { top: -1px; right: -1px; border-top: 1px solid var(--muted); border-right: 1px solid var(--muted); }
+        .corner-bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--muted); border-left: 1px solid var(--muted); }
+        .corner-br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--muted); border-right: 1px solid var(--muted); }
+
+        .shell:hover .corner-tl,
+        .shell:hover .corner-tr,
+        .shell:hover .corner-bl,
+        .shell:hover .corner-br,
+        .gmodal:hover .corner-tl,
+        .gmodal:hover .corner-tr,
+        .gmodal:hover .corner-bl,
+        .gmodal:hover .corner-br {
+            border-color: var(--accent);
+        }
+
+        /* ── META HEADER BAR ── */
+        .shell-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted-hi);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text);
+        }
+
+        .status-sq {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            display: inline-block;
+            flex-shrink: 0;
+            animation: sq-pulse 3s steps(2, end) infinite;
+        }
+
+        @keyframes sq-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+
+        /* ── PAGE HEADER BLOCK ── */
+        .page-intro {
+            padding: 1.75rem 1.5rem;
+        }
+
+        .page-title {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+
+        .page-copy {
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--muted-hi);
+            max-width: 58ch;
+        }
+
+        /* ── SECTION HEADING BAR ── */
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 1.35rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--accent);
+        }
+
+        .section-meta {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ── TOP 3 GAMES SPLIT ── */
+        .games-top {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-bottom: 1px solid var(--border);
+        }
 
         .game-card {
-            --card-color: var(--duo-a);
-            background:var(--surface); border:1px solid var(--border);
-            border-radius:12px; overflow:hidden;
-            text-decoration:none; color:inherit; cursor:pointer;
-            -webkit-tap-highlight-color:transparent;
-            display:flex; flex-direction:column; position:relative;
-            transition:transform .25s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s;
-            will-change:transform;
-            overflow: hidden !important;
-        }
-        .game-card:hover { transform:translateY(-4px) scale(1.01); border-color:color-mix(in srgb,var(--card-color) 35%,transparent); box-shadow:0 8px 28px rgba(0,0,0,.5), 0 0 36px color-mix(in srgb,var(--card-color) 8%,transparent); }
-        .game-card:active { transform:translateY(-1px) scale(.98); box-shadow:none; transition-duration:.1s; }
-        .game-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--card-color) 20%,var(--card-color) 80%,transparent); opacity:.55; transition:opacity .22s; z-index:2; pointer-events:none; }
-        .game-card:hover::before { opacity:1; }
-
-        .game-cover { width:100%; aspect-ratio:16/9; background:var(--sur2); overflow:hidden; flex-shrink:0; }
-        .game-cover img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
-        .game-card:hover .game-cover img { transform:scale(1.04); }
-        .game-cover-ph { width:100%; height:100%; background:color-mix(in srgb,var(--card-color) 10%,var(--sur2)); display:flex; align-items:center; justify-content:center; font-size:1.6rem; opacity:.25; }
-
-        .game-card-body { padding:.9rem 1rem .85rem; display:flex; flex-direction:column; gap:.3rem; }
-        .game-rank-row  { display:flex; align-items:center; gap:.5rem; margin-bottom:.15rem; }
-        .game-rank  { font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; color:var(--card-color); font-weight:700; }
-        .game-badge { font-size:.54rem; letter-spacing:.08em; text-transform:uppercase; padding:.15rem .45rem; border-radius:999px; background:color-mix(in srgb,var(--card-color) 10%,transparent); border:1px solid color-mix(in srgb,var(--card-color) 25%,transparent); color:var(--card-color); }
-        .game-card:hover .game-badge { border-color:color-mix(in srgb,var(--card-color) 45%,transparent); }
-        .game-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; line-height:1.2; }
-        .game-by    { font-size:.62rem; color:var(--muted2); }
-
-        .games-list { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
-
-        .game-row {
-            --row-color: var(--duo-a);
-            display:flex; align-items:center; gap:.85rem;
-            padding:1rem 1.1rem;
-            border-bottom:1px solid rgba(255,255,255,.04);
-            text-decoration:none; color:inherit; cursor:pointer;
-            transition:background .18s, transform .18s; position:relative;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .game-row:last-child { border-bottom:none; }
-        .game-row::before { content:''; position:absolute; left:0; top:25%; bottom:25%; width:2px; border-radius:2px; background:var(--row-color); opacity:0; transform:scaleY(.4); transition:opacity .2s, transform .2s; }
-        .game-row:hover { background:rgba(255,255,255,.03); transform:translateX(3px); }
-        .game-row:hover::before { opacity:.7; transform:scaleY(1); }
-        .game-row:active { transform:translateX(1px) scale(.98); }
-
-        .game-row-num   { font-size:.6rem; color:var(--muted); width:1.4rem; text-align:right; flex-shrink:0; font-variant-numeric:tabular-nums; }
-        .game-row-cover { width:40px; height:40px; border-radius:6px; background:var(--sur2); overflow:hidden; flex-shrink:0; }
-        .game-row-cover img { width:100%; height:100%; object-fit:cover; display:block; }
-        .game-row-ph    { width:100%; height:100%; background:color-mix(in srgb,var(--row-color) 12%,var(--sur2)); display:flex; align-items:center; justify-content:center; font-size:.8rem; opacity:.3; }
-        .game-row-info  { flex:1; min-width:0; }
-        .game-row-title { font-size:.8rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-        .game-row-sub   { font-size:.62rem; color:var(--muted2); margin-top:.15rem; }
-        .game-row-arrow { font-size:.95rem; color:var(--row-color); opacity:.3; transition:opacity .18s, transform .18s; }
-        .game-row:hover .game-row-arrow { opacity:1; transform:rotate(45deg) scale(1.05); }
-
-        /* ── FOOTNOTE ─── */
-        .footnote { position:relative; z-index:1; max-width:1000px; margin:3rem auto 0; padding:0 2rem 5rem; }
-        .footnote-inner { border-top:1px solid var(--border); padding-top:1.8rem; display:flex; align-items:flex-start; gap:1rem; }
-        .footnote-icon { font-size:1.1rem; opacity:.35; flex-shrink:0; margin-top:.1rem; }
-        .footnote-text { font-size:.72rem; color:var(--muted); line-height:1.8; }
-        .footnote-text strong { color:var(--muted2); font-weight:400; }
-        .footnote-text a { color:var(--duo-a); text-decoration:none; opacity:.8; transition:opacity .15s; }
-        .footnote-text a:hover { opacity:1; }
-
-        /* ══════════════════════════════════════════════════════
-           DESTINY 2 EXCLUSIVE SPOTLIGHT CARD
-        ══════════════════════════════════════════════════════ */
-        .d2-spotlight {
-            --d2-gold: #c9a85c;
             position: relative;
             background: var(--surface);
-            border: 1px solid color-mix(in srgb, var(--d2-gold) 28%, transparent);
-            border-radius: 16px;
-            overflow: hidden !important;
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
+            border-right: 1px solid var(--border);
             display: flex;
-            min-height: 300px;
-            margin-top: 1.4rem;
-            transition: transform .3s cubic-bezier(.22,1,.36,1), border-color .3s, box-shadow .3s;
-            will-change: transform;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+            flex-direction: column;
+            cursor: pointer;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.25s var(--ease-out), transform 0.15s var(--ease-out);
         }
-        .d2-spotlight::before {
+
+        .game-card:last-child {
+            border-right: none;
+        }
+
+        .game-card:focus-visible {
+            box-shadow: inset 0 0 0 1px var(--accent);
+        }
+
+        .game-card:active {
+            transform: translateY(1px);
+        }
+
+        .game-cover {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .game-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s var(--ease-out), filter 0.3s var(--ease-out);
+        }
+
+        .game-card:hover .game-cover img {
+            transform: scale(1.03);
+        }
+
+        .game-cover-ph {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: var(--surface-2);
+        }
+
+        .game-card-body {
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            flex: 1;
+        }
+
+        .game-rank-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .game-rank {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .game-badge {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.48rem;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--muted-hi);
+            white-space: nowrap;
+        }
+
+        .game-title {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 1.06rem;
+            line-height: 1.22;
+            letter-spacing: -0.025em;
+            color: var(--accent);
+        }
+
+        .game-by {
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--muted-hi);
+        }
+
+        .game-card-cta {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.68rem 1.25rem;
+            background: var(--surface-2);
+            border-top: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted-hi);
+            overflow: hidden;
+            transition: color 0.26s var(--ease-out), border-color 0.26s var(--ease-out);
+        }
+
+        .game-card-cta::before {
             content: '';
-            position: absolute; top:0; left:0; right:0; height:2px;
-            background: linear-gradient(90deg, transparent, var(--d2-gold) 25%, var(--d2-gold) 75%, transparent);
-            opacity: .75; z-index: 2; pointer-events: none;
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s var(--ease-out);
+            z-index: 0;
         }
-        .d2-spotlight::after {
+
+        .game-card-cta > span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .row-arrow {
+            display: inline-block;
+            transition: transform 0.26s var(--ease-out), color 0.26s var(--ease-out);
+        }
+
+        .game-card:hover .game-card-cta {
+            color: var(--bg);
+            border-top-color: var(--accent);
+        }
+
+        .game-card:hover .game-card-cta::before {
+            transform: scaleX(1);
+        }
+
+        .game-card:hover .game-card-cta .row-arrow {
+            transform: translateX(4px);
+            color: var(--bg);
+        }
+
+        /* ── RANKED LIST (04–09) ── */
+        .games-list-wrap {
+            padding: 1.25rem 1.5rem 1.5rem;
+        }
+
+        .pane-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.85rem;
+        }
+
+        .games-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .game-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.78rem 1rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            outline: none;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.26s var(--ease-out), color 0.26s var(--ease-out), transform 0.15s var(--ease-out);
+        }
+
+        .game-row::before {
             content: '';
-            position: absolute; inset:0;
-            background: radial-gradient(ellipse 60% 80% at 85% 50%, color-mix(in srgb, var(--d2-gold) 5%, transparent), transparent 70%);
-            pointer-events: none; z-index: 1;
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s var(--ease-out);
+            z-index: 0;
         }
-        .d2-spotlight:hover {
-            transform: translateY(-5px);
-            border-color: color-mix(in srgb, var(--d2-gold) 55%, transparent);
-            box-shadow: 0 16px 50px rgba(0,0,0,.65), 0 0 70px color-mix(in srgb, var(--d2-gold) 10%, transparent);
+
+        .game-row > * {
+            position: relative;
+            z-index: 1;
         }
-        .d2-spotlight:active { transform:translateY(-1px) scale(.99); box-shadow:none; transition-duration:.1s; }
+
+        .game-row:focus-visible {
+            border-color: var(--accent);
+        }
+
+        .game-row:hover {
+            border-color: var(--accent);
+        }
+
+        .game-row:hover::before {
+            transform: scaleX(1);
+        }
+
+        .game-row:active {
+            transform: translateY(1px);
+        }
+
+        .game-row-num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            width: 1.5rem;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+            transition: color 0.26s var(--ease-out);
+        }
+
+        .game-row-cover {
+            width: 56px;
+            height: 34px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: border-color 0.26s var(--ease-out);
+        }
+
+        .game-row-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-row-ph {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: var(--muted);
+        }
+
+        .game-row-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .game-row-title {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.26s var(--ease-out);
+        }
+
+        .game-row-sub {
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            line-height: 1.45;
+            color: var(--muted-hi);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.26s var(--ease-out);
+        }
+
+        .game-row-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .game-row .game-badge {
+            transition: color 0.26s var(--ease-out), border-color 0.26s var(--ease-out), background-color 0.26s var(--ease-out);
+        }
+
+        .game-row-arrow {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--muted);
+            transition: color 0.26s var(--ease-out), transform 0.26s var(--ease-out);
+        }
+
+        .game-row:hover .game-row-num,
+        .game-row:hover .game-row-title,
+        .game-row:hover .game-row-arrow {
+            color: var(--bg);
+        }
+
+        .game-row:hover .game-row-sub {
+            color: #262626;
+        }
+
+        .game-row:hover .game-row-cover {
+            border-color: var(--bg);
+        }
+
+        .game-row:hover .game-badge {
+            background: transparent;
+            border-color: var(--bg);
+            color: var(--bg);
+        }
+
+        .game-row:hover .game-row-arrow {
+            transform: translateX(4px);
+        }
+
+        /* ── DESTINY 2 EXCLUSIVE SPOTLIGHT ── */
+        .d2-spotlight {
+            cursor: pointer;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .d2-spotlight:focus-visible {
+            border-color: var(--accent);
+        }
+
+        .d2-split {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+        }
 
         .d2-cover {
-            width: 54%; flex-shrink: 0;
-            position: relative; overflow: hidden;
+            position: relative;
+            background: var(--surface-2);
+            border-right: 1px solid var(--border);
+            overflow: hidden;
+            min-height: 260px;
         }
+
         .d2-cover img {
-            width:100%; height:100%; object-fit:cover; display:block;
-            object-position: 0% 100%;
-            transition: transform .5s ease; filter: brightness(.85) saturate(1.1);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.45s var(--ease-out);
         }
-        .d2-spotlight:hover .d2-cover img { transform: scale(1.05); filter:brightness(.95) saturate(1.15); }
-        .d2-cover-fade {
-            position:absolute; inset:0;
-            background: linear-gradient(90deg, transparent 55%, var(--surface) 88%, var(--surface) 100%);
+
+        .d2-spotlight:hover .d2-cover img {
+            transform: scale(1.03);
         }
 
         .d2-body {
-            flex: 1; padding: 2.2rem 2rem 2rem;
-            display: flex; flex-direction: column; justify-content: center; gap: .55rem;
-            position: relative; z-index: 2;
+            padding: 1.75rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
         }
-        .d2-eyebrow {
-            display: flex; align-items: center; gap: .6rem;
-            font-size: .58rem; letter-spacing: .28em; text-transform: uppercase;
-            color: var(--d2-gold);
-        }
-        .d2-eyebrow-line { display:inline-block; width:18px; height:1px; background:var(--d2-gold); opacity:.5; }
-        .d2-exclusive-badge {
-            font-size:.52rem; letter-spacing:.1em; text-transform:uppercase;
-            padding:.18rem .55rem; border-radius:999px;
-            background:color-mix(in srgb, var(--d2-gold) 10%, transparent);
-            border:1px solid color-mix(in srgb, var(--d2-gold) 32%, transparent);
-            color: var(--d2-gold);
-        }
+
         .d2-title {
-            font-family:'Syne',sans-serif; font-weight:800;
-            font-size: clamp(2rem, 3.8vw, 2.9rem);
-            letter-spacing:-.03em; line-height:1; color:var(--text);
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: clamp(1.5rem, 3vw, 1.95rem);
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            color: var(--accent);
+            margin-bottom: 0.65rem;
         }
+
         .d2-sub {
-            font-size:.72rem; color:var(--muted2); line-height:1.65; max-width:300px;
-        }
-        .d2-tags { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.2rem; }
-        .d2-tag {
-            font-size:.53rem; letter-spacing:.1em; text-transform:uppercase;
-            padding:.16rem .48rem; border-radius:4px;
-            background:rgba(255,255,255,.045); border:1px solid var(--border);
-            color:var(--muted2);
-        }
-        .d2-link {
-            margin-top:.6rem; display:inline-flex; align-items:center; gap:.45rem;
-            font-size:.64rem; letter-spacing:.2em; text-transform:uppercase;
-            color:var(--d2-gold); opacity:.75;
-            transition: opacity .2s, gap .2s;
-        }
-        .d2-spotlight:hover .d2-link { opacity:1; gap:.65rem; }
-
-        @media(max-width:800px){
-            .d2-spotlight { flex-direction:column; min-height:auto; }
-            .d2-cover { width:100%; height:200px; }
-            .d2-cover-fade { background:linear-gradient(0deg, var(--surface) 0%, transparent 65%); }
-            .d2-body { padding:1.4rem 1.2rem 1.6rem; }
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--muted-hi);
         }
 
-        /* ══════════════════════════════════════════════════════
-           GAME DETAIL POPUP
-           Every .game-card / .game-row / .d2-spotlight can open
-           one shared popup. Its content is authored per item:
-             data-title  — optional override; defaults to the
-                           item's own title (.game-title,
-                           .game-row-title, .d2-title)
-             data-time   — time played, written by hand
-             data-genre  — genre, written by hand
-             data-desc   — long text for the sunken field
-             data-img    — optional hero image; defaults to the
-                           item's own cover <img>
-             data-color  — optional accent override (handy when
-                           --row-color is too dark to read)
-           Accent color comes from --card-color / --row-color.
-        ══════════════════════════════════════════════════════ */
+        /* ── TAGS (WITH 4x4 SQUARE ROTATING MARKERS) ── */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.38rem 0.68rem;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--muted-hi);
+            transition: border-color 0.22s var(--ease-out), color 0.22s var(--ease-out), background-color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+        }
+
+        .tag::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--muted);
+            flex-shrink: 0;
+            transition: background-color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+        }
+
+        .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: #161616;
+            transform: translateY(-2px);
+        }
+
+        .tag:hover::before {
+            background: var(--accent);
+            transform: rotate(45deg);
+        }
+
+        /* ── PRIMARY CTA BUTTON ── */
+        .btn-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: flex-start;
+            gap: 0.7rem;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.8rem 1.3rem;
+            text-decoration: none;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            color: var(--bg);
+            overflow: hidden;
+            transition: color 0.28s var(--ease-out), transform 0.15s var(--ease-out);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--bg);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s var(--ease-out);
+            z-index: 0;
+        }
+
+        .btn-primary > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-arrow {
+            display: inline-block;
+            transition: transform 0.28s var(--ease-out);
+        }
+
+        .d2-spotlight:hover .btn-primary,
+        .btn-primary:hover {
+            color: var(--accent);
+        }
+
+        .d2-spotlight:hover .btn-primary::before,
+        .btn-primary:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .d2-spotlight:hover .btn-primary .btn-arrow,
+        .btn-primary:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        .d2-spotlight:active .btn-primary,
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+
+        /* ── FOOTNOTE ── */
+        .footnote {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2.75rem;
+        }
+
+        .footnote-inner {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.95rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .footnote-mark {
+            width: 6px;
+            height: 6px;
+            border: 1px solid var(--muted);
+            flex-shrink: 0;
+        }
+
+        .footnote-text {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            line-height: 1.65;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+
+        .footnote-text strong {
+            color: var(--muted-hi);
+            font-weight: 500;
+        }
+
+        /* ── GAME DETAIL POPUP ── */
         .gmodal-backdrop {
-            position:fixed; inset:0; z-index:900;
-            background:rgba(0,0,0,.82);
-            backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-            display:flex; align-items:center; justify-content:center;
-            padding:1.5rem;
-            opacity:0; pointer-events:none;
-            transition:opacity .22s ease;
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            background: rgba(5, 5, 5, 0.86);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s var(--ease-out);
         }
-        .gmodal-backdrop.open { opacity:1; pointer-events:all; }
+
+        .gmodal-backdrop.open {
+            opacity: 1;
+            pointer-events: all;
+        }
 
         .gmodal {
-            --g-color: var(--duo-a);
-            position:relative;
-            width:100%; max-width:620px; min-width:0; max-height:90vh;
-            background:var(--surface);
-            border:1px solid var(--brd2); border-radius:16px;
-            overflow:hidden;
-            box-shadow:0 24px 70px rgba(0,0,0,.7);
-            transform:translateY(18px) scale(.98);
-            transition:transform .28s cubic-bezier(.22,1,.36,1);
+            position: relative;
+            width: 100%;
+            max-width: 620px;
+            max-height: 90vh;
+            background: var(--surface);
+            border: 1px solid var(--border-hi);
+            display: flex;
+            flex-direction: column;
+            transform: translateY(12px);
+            transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
         }
-        .gmodal-backdrop.open .gmodal { transform:translateY(0) scale(1); }
 
-        /* blurred + dimmed cover used as the card background */
-        .gmodal-bg {
-            position:absolute; inset:-40px;
-            background-image:var(--gmodal-img, none);
-            background-size:cover; background-position:center;
-            filter:blur(22px) brightness(.42) saturate(1.15);
-            transform:scale(1.08);
-            opacity:.9;
-            pointer-events:none;
+        .gmodal-backdrop.open .gmodal {
+            transform: translateY(0);
         }
-        .gmodal-dim {
-            position:absolute; inset:0; pointer-events:none;
-            background:linear-gradient(180deg,
-                rgba(12,12,12,.30) 0%,
-                rgba(12,12,12,.58) 45%,
-                rgba(10,10,10,.84) 75%,
-                #0d0d0d 100%);
+
+        .gmodal-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.7rem 1.25rem;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted-hi);
+            flex-shrink: 0;
         }
-        .gmodal::before {
-            content:''; position:absolute; top:0; left:0; right:0; height:2px; z-index:5;
-            background:linear-gradient(90deg, transparent, var(--g-color) 20%, var(--g-color) 80%, transparent);
-            opacity:.85; pointer-events:none;
+
+        .gmodal-close {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.36rem 0.7rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            overflow: hidden;
+            transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), transform 0.15s var(--ease-out);
+        }
+
+        .gmodal-close::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s var(--ease-out);
+            z-index: 0;
+        }
+
+        .gmodal-close > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .gmodal-close:hover {
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+        .gmodal-close:hover::before {
+            transform: scaleX(1);
+        }
+
+        .gmodal-close:active {
+            transform: translateY(1px);
         }
 
         .gmodal-scroll {
-            position:relative; z-index:2;
-            max-height:90vh; overflow-y:auto;
-            scrollbar-width:thin; scrollbar-color:#2a2a2a transparent;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-hi) var(--surface);
+        }
+
+        .gmodal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .gmodal-scroll::-webkit-scrollbar-track {
+            background: var(--surface);
+        }
+
+        .gmodal-scroll::-webkit-scrollbar-thumb {
+            background: var(--border-hi);
         }
 
         .gmodal-hero {
-            position:relative; aspect-ratio:16/8;
-            background:var(--sur2); overflow:hidden;
-        }
-        .gmodal-hero img { width:100%; height:100%; object-fit:cover; display:block; }
-        .gmodal-hero-fade {
-            position:absolute; inset:0;
-            background:linear-gradient(0deg,
-                rgba(13,13,13,.94) 0%,
-                rgba(13,13,13,.18) 48%,
-                transparent 100%);
+            position: relative;
+            aspect-ratio: 16 / 8;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
         }
 
-        .gmodal-body { padding:1.4rem 1.6rem 1.7rem; }
+        .gmodal-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
         .gmodal-head {
-            display:flex; align-items:flex-start; justify-content:space-between;
-            gap:1rem; margin-bottom:1.1rem;
+            padding: 1.35rem 1.5rem;
+            border-bottom: 1px solid var(--border);
         }
-        .gmodal-head > div { min-width:0; }
-        .gmodal-label {
-            display:flex; align-items:center; gap:.45rem;
-            font-size:.56rem; letter-spacing:.26em; text-transform:uppercase;
-            color:var(--g-color); margin-bottom:.5rem;
-        }
-        .gmodal-label span {
-            display:block; width:14px; height:1px;
-            background:var(--g-color); opacity:.55;
-        }
+
         .gmodal-title {
-            font-family:'Syne',sans-serif; font-weight:800;
-            font-size:clamp(1.5rem,4vw,2rem); line-height:1.05;
-            letter-spacing:-.02em;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: var(--accent);
         }
-        .gmodal-close {
-            flex-shrink:0; width:32px; height:32px; border-radius:7px;
-            background:var(--sur2); border:1px solid var(--border);
-            cursor:pointer; color:var(--muted2); font-size:1rem;
-            display:flex; align-items:center; justify-content:center;
-            transition:background .15s, color .15s, transform .15s;
-        }
-        .gmodal-close:hover { background:#242424; color:var(--text); transform:scale(1.08); }
-        .gmodal-close:active { transform:scale(.93); }
 
-        .gmodal-meta { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.6rem; margin-bottom:.9rem; }
+        .gmodal-meta {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
+        }
+
         .gmodal-meta-item {
-            display:flex; flex-direction:column; gap:.28rem;
-            padding:.6rem .8rem; border-radius:8px;
-            background:rgba(255,255,255,.03);
-            border:1px solid color-mix(in srgb, var(--g-color) 18%, var(--border));
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            padding: 0.95rem 1.5rem;
         }
+
+        .gmodal-meta-item:first-child {
+            border-right: 1px solid var(--border);
+        }
+
         .gmodal-meta-label {
-            font-size:.52rem; letter-spacing:.2em; text-transform:uppercase;
-            color:var(--muted);
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
-        .gmodal-meta-value { font-size:.78rem; color:var(--text); line-height:1.35; overflow-wrap:anywhere; }
 
-        /* sunken text field — anything you write in data-desc lands here */
+        .gmodal-meta-value {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: var(--text);
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .gmodal-note-wrap {
+            padding: 1.35rem 1.5rem 1.6rem;
+        }
+
         .gmodal-note {
-            background:rgba(0,0,0,.42);
-            border:1px solid rgba(0,0,0,.6);
-            border-radius:8px;
-            padding:.95rem 1rem;
-            color:#b9b9b9;
-            font-family:'Space Mono',monospace;
-            font-size:.78rem; line-height:1.9;
-            white-space:pre-line; overflow-wrap:anywhere;
-            max-height:32vh; overflow-y:auto;
-            box-shadow:
-                inset 0 2px 10px rgba(0,0,0,.7),
-                inset 0 0 0 1px rgba(0,0,0,.35),
-                0 1px 0 rgba(255,255,255,.05);
-            scrollbar-width:thin; scrollbar-color:#2a2a2a transparent;
-            transition:border-color .2s, box-shadow .2s;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text);
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+            outline: none;
         }
+
         .gmodal-note:focus-visible {
-            outline:none;
-            border-color:color-mix(in srgb, var(--g-color) 45%, transparent);
-            box-shadow:
-                inset 0 2px 10px rgba(0,0,0,.7),
-                inset 0 0 0 1px rgba(0,0,0,.35),
-                0 0 0 2px color-mix(in srgb, var(--g-color) 22%, transparent);
-        }
-        .gmodal-scroll::-webkit-scrollbar,
-        .gmodal-note::-webkit-scrollbar { width:6px; }
-        .gmodal-scroll::-webkit-scrollbar-thumb,
-        .gmodal-note::-webkit-scrollbar-thumb { background:#2a2a2a; border-radius:999px; }
-
-        @media(max-width:430px){
-            .gmodal-meta { grid-template-columns:1fr; }
-            .gmodal-note { max-height:30vh; }
+            box-shadow: inset 2px 0 0 var(--accent);
+            padding-left: 0.75rem;
         }
 
-        @keyframes up { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
-
-        @media(max-width:800px){
-            .games-top  { grid-template-columns:1fr; }
+        /* ── ENTRANCE ── */
+        @keyframes enter {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-        @media(max-width:600px){
-            nav { padding:0 1.2rem; }
-            .content, .footnote { padding-left:1.2rem; padding-right:1.2rem; }
-                .page-header { padding:7.5rem 1.2rem 2.5rem; }
 
-            .gmodal-backdrop { padding:.8rem; }
-            .gmodal, .gmodal-scroll { max-height:88vh; }
-            .gmodal-hero { aspect-ratio:16/9; }
-            .gmodal-body { padding:1.15rem 1.15rem 1.4rem; }
-            .gmodal-head { margin-bottom:.9rem; }
-            .gmodal-close { width:36px; height:36px; }
-            .gmodal-meta { gap:.5rem; }
-            .gmodal-meta-item { padding:.55rem .65rem; }
-            .gmodal-note { max-height:34vh; }
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            nav {
+                padding: 0 1.25rem;
+            }
+
+            main {
+                padding: 1.5rem 1.25rem 2rem;
+            }
+
+            .shell-bar,
+            .page-intro,
+            .section-head,
+            .games-list-wrap,
+            .d2-body {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            .games-top {
+                grid-template-columns: 1fr;
+            }
+
+            .game-card {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .game-card:last-child {
+                border-bottom: none;
+            }
+
+            .d2-split {
+                grid-template-columns: 1fr;
+            }
+
+            .d2-cover {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                min-height: 0;
+                aspect-ratio: 16 / 9;
+            }
+
+            .btn-primary {
+                width: 100%;
+            }
+
+            .game-row {
+                flex-wrap: wrap;
+                gap: 0.65rem;
+                padding: 0.8rem 0.9rem;
+            }
+
+            .game-row-meta {
+                width: 100%;
+                justify-content: space-between;
+                padding-left: 2.15rem;
+            }
+
+            .footnote {
+                padding: 0 1.25rem 2.25rem;
+            }
+
+            .footnote-inner {
+                padding: 0.9rem 1.25rem;
+            }
+
+            .gmodal-backdrop {
+                padding: 1rem;
+            }
+
+            .gmodal-head,
+            .gmodal-meta-item,
+            .gmodal-note-wrap {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            .gmodal-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .gmodal-meta-item:first-child {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .shell {
+                opacity: 1;
+                transform: none;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Background layers -->
-    <div class="bg-container"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
 
     <nav>
-        <a href="/index.html" class="logo">V<em>.</em></a>
+        <a href="/index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span>VIALTY</span>
+        </a>
         <ul class="nav-links">
-            <li><a href="/funsies" class="active">Funsies</a></li>
+            <li><a href="/index.html" class="nav-link"><span>Home</span></a></li>
+            <li><a href="/funsies" class="nav-link active" aria-current="page"><span>Funsies</span></a></li>
         </ul>
     </nav>
 
-    <header class="page-header">
-        <p class="page-eyebrow">// stuff i like</p>
-        <h1>Funsies</h1>
-        <p>Games, and other fun things (will be added in the future).</p>
-    </header>
+    <main>
+        <!-- ── PAGE HEADER SHELL ── -->
+        <header class="shell">
+            <span class="corner-tl" aria-hidden="true"></span>
+            <span class="corner-tr" aria-hidden="true"></span>
+            <span class="corner-bl" aria-hidden="true"></span>
+            <span class="corner-br" aria-hidden="true"></span>
 
-    <div class="content">
-        <!-- ════════════════════════════════════════════════
-             GAMES
-             Swap --card-color / --row-color per game.
-             Add cover images via .game-cover img src.
+            <div class="shell-bar">
+                <span>// stuff i like</span>
+                <span class="status-badge">
+                    <span class="status-sq" aria-hidden="true"></span>
+                    WIP
+                </span>
+            </div>
 
-             Each item opens the shared popup instead of a link.
-             Customize per item:
-               data-title  — optional; defaults to the item's title
-               data-time   — time played (written by hand)
-               data-genre  — genre (written by hand)
-               data-desc   — popup text, any length
-               data-img    — optional hero image; defaults to cover
-               data-color  — optional accent override for the popup
-        ═════════════════════════════════════════════════ -->
-        <section class="reveal">
-            <div class="section-header">
-                <span class="section-label">// games</span>
-                <h2 class="section-title">Favorite video games</h2>
-                <span class="section-count">personally ranked</span>
+            <div class="page-intro">
+                <h1 class="page-title">Funsies</h1>
+                <p class="page-copy">Games, and other fun things (will be added in the future).</p>
+            </div>
+        </header>
+
+        <!-- ── FAVORITE VIDEO GAMES SHELL ── -->
+        <section class="shell" aria-labelledby="gamesHeading">
+            <span class="corner-tl" aria-hidden="true"></span>
+            <span class="corner-tr" aria-hidden="true"></span>
+            <span class="corner-bl" aria-hidden="true"></span>
+            <span class="corner-br" aria-hidden="true"></span>
+
+            <div class="shell-bar">
+                <span>// games</span>
+                <span>01 &ndash; 09</span>
+            </div>
+
+            <div class="section-head">
+                <h2 class="section-title" id="gamesHeading">Favorite video games</h2>
+                <span class="section-meta">Personally ranked</span>
             </div>
 
             <div class="games-top">
-                <article class="game-card top-pick" style="--card-color:#f12629"
-                         data-time="100+ Hours"
-                         data-genre="Third-Person Shooter"
-                         data-desc="Love Managed Democracy. Got into this game right before the squids attacked Super Earth and... I fucking love it."
-                         tabindex="0" role="button" aria-label="Open Helldivers 2 details">
+                <article class="game-card"
+                         data-universe-id="1998835206"
+                         data-time="a lot"
+                         data-genre="Fighting"
+                         data-desc="IA is genuinely the best and most fun game ever on Roblox."
+                         tabindex="0" role="button" aria-label="Open item asylum details">
                     <div class="game-cover">
-                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/0d3b55ad9670b934fa6c81f2ef8db8826440bf0e/capsule_616x353_2x.jpg?t=1779899567" alt="">
-                        <div class="game-cover-ph" style="--card-color:#f12629">◈</div></div>
+                        <img src="https://tr.rbxcdn.com/180DAY-e7d675e0ef3199442e6e9413373831f5/512/512/Image/Png/noFilter" alt="" onerror="this.style.display='none'">
+                        <div class="game-cover-ph">01</div>
+                    </div>
                     <div class="game-card-body">
                         <div class="game-rank-row">
-                            <span class="game-rank" style="color:#f12629">#1 Favorite</span>
-                            <span class="game-badge" style="--card-color:#f12629">100+ Hours</span>
+                            <span class="game-rank">#1 Favorite</span>
+                            <span class="game-badge">a lot</span>
                         </div>
-                        <div class="game-title">Helldivers 2</div>
-                        <div class="game-by">Love Managed Democracy · Third-Person Shooter</div>
+                        <div class="game-title">[🌳] item asylum</div>
+                        <div class="game-by">Pure chaos &middot; Fighting</div>
+                    </div>
+                    <div class="game-card-cta" aria-hidden="true">
+                        <span>Details</span>
+                        <span class="row-arrow">&rarr;</span>
                     </div>
                 </article>
-                <article class="game-card" style="--card-color:#5399d4"
-                         data-time="630+ Hours"
-                         data-genre="Simulation"
-                         data-desc="Niche but cool. Been playing this masterpiece since 2018 (a bit after release) and I spent so much time in it. I don't even know why House Flipper is my most favorite simulator game but it is."
-                         tabindex="0" role="button" aria-label="Open House Flipper Franchise details">
+
+                <article class="game-card"
+                         data-universe-id="2440500124"
+                         data-time="a lot"
+                         data-genre="Survival Horror"
+                         data-desc="Doors."
+                         tabindex="0" role="button" aria-label="Open DOORS details">
                     <div class="game-cover">
-                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1190970/a21c39496d6abc69cba4fd9ad78ab489b3f3b115/capsule_616x353_2x.jpg?t=1775768448" alt="">
-                        <div class="game-cover-ph" style="--card-color:#5399d4">◈</div></div>
+                        <img src="https://tr.rbxcdn.com/180DAY-162de85b0d395c94c02f367b52dc5ddd/512/512/Image/Png/noFilter" alt="" onerror="this.style.display='none'">
+                        <div class="game-cover-ph">02</div>
+                    </div>
                     <div class="game-card-body">
                         <div class="game-rank-row">
-                            <span class="game-rank" style="color:#5399d4">#2 Favorite</span>
-                            <span class="game-badge" style="--card-color:#5399d4">630+ Hours</span>
+                            <span class="game-rank">#2 Favorite</span>
+                            <span class="game-badge">a lot</span>
                         </div>
-                        <div class="game-title">House Flipper Franchise</div>
-                        <div class="game-by">Niche but cool · Simulation</div>
+                        <div class="game-title">DOORS 👁️</div>
+                        <div class="game-by">Use each death as a lesson &middot; Survival Horror</div>
+                    </div>
+                    <div class="game-card-cta" aria-hidden="true">
+                        <span>Details</span>
+                        <span class="row-arrow">&rarr;</span>
                     </div>
                 </article>
-                <article class="game-card" style="--card-color:#30b5e9"
-                         data-time="30+ Hours"
-                         data-genre="Survival"
-                         data-desc="Amazing game. My thalassophobia makes this game so fucking scary sometimes. Sound Design in this one is even better than in Subnautica 1."
-                         tabindex="0" role="button" aria-label="Open Subnautica 2 details">
+
+                <article class="game-card"
+                         data-universe-id="4367208330"
+                         data-time="a lot"
+                         data-genre="Survival Horror"
+                         data-desc="Best after DOORS."
+                         tabindex="0" role="button" aria-label="Open Pressure details">
                     <div class="game-cover">
-                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1962700/ceed43f5d774d84a5578eccaaec6842cb9591667/capsule_616x353_2x.jpg?t=1785967256" alt="">
-                        <div class="game-cover-ph" style="--card-color:#30b5e9">◈</div></div>
+                        <img src="https://tr.rbxcdn.com/180DAY-1c367e9e2c3d85b65c39323220b79d15/512/512/Image/Png/noFilter" alt="" onerror="this.style.display='none'">
+                        <div class="game-cover-ph">03</div>
+                    </div>
                     <div class="game-card-body">
                         <div class="game-rank-row">
-                            <span class="game-rank" style="color:#30b5e9">#3 Favorite</span>
-                            <span class="game-badge" style="--card-color:#30b5e9">30+ Hours</span>
+                            <span class="game-rank">#3 Favorite</span>
+                            <span class="game-badge">a lot</span>
                         </div>
-                        <div class="game-title">Subnautica 2</div>
-                        <div class="game-by">Amazing game · Survival</div>
+                        <div class="game-title">[UPDATE] Pressure</div>
+                        <div class="game-by">You are expendable. &middot; Survival Horror</div>
+                    </div>
+                    <div class="game-card-cta" aria-hidden="true">
+                        <span>Details</span>
+                        <span class="row-arrow">&rarr;</span>
                     </div>
                 </article>
             </div>
 
-            <div class="games-list">
-                <article class="game-row" style="--row-color:#cd423b"
-                         data-time="25+ Hours"
-                         data-genre="Horror"
-                         data-desc="So much nerves and blood. The best stressfull horror I ever played. Love Murkoff btw."
-                         tabindex="0" role="button" aria-label="Open The Outlast Trials details">
-                    <span class="game-row-num">04</span>
-                    <div class="game-row-cover">
-                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1304930/05c384f4640c12cb1c99d9165c75893b567ad6d1/capsule_616x353_2x.jpg?t=1774362779" alt="">
-                        <div class="game-row-ph" style="--row-color:#cd423b">◈</div></div>
-                    <div class="game-row-info"><div class="game-row-title">The Outlast Trials</div>
-                    <div class="game-rank-row">
-                            <span class="game-badge" style="--card-color:#cd423b">25+ Hours</span>
-                    </div>
-                    <div class="game-row-sub">So much nerves and blood · Horror </div></div>
-                    <span class="game-row-arrow">＋</span>
-                </article>
-                <article class="game-row" style="--row-color:#398b83"
-                         data-time="100+ Hours"
-                         data-genre="Adventure"
-                         data-desc="All HN games are amazing. Been playing them since Alpha 2. And for now - HN2 has the best atmosphere of all HN games, that autumn feel is amazing. And when I play HN3 testing versions they have even better atmosphere."
-                         tabindex="0" role="button" aria-label="Open Hello Neighbor Franchise details">
-                    <span class="game-row-num">05</span>
-                    <div class="game-row-cover">
-                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2789680/a123133219224dbdbc997e8c42faa95ca6ed0a2b/capsule_616x353_2x.jpg?t=1776438541" alt="">
-                        <div class="game-row-ph" style="--row-color:#398b83">◈</div></div>
-                    <div class="game-row-info"><div class="game-row-title">Hello Neighbor Franchise</div>
-                    <div class="game-rank-row">
-                            <span class="game-badge" style="--card-color:#398b83">100+ Hours</span>
-                    </div>
-                    <div class="game-row-sub">All HN games are amazing · Adventure</div></div>
-                    <span class="game-row-arrow">＋</span>
-                </article>
-                <article class="game-row" style="--row-color:#d8b52c"
-                         data-time="50+ Hours"
-                         data-genre="Open World RPG"
-                         data-desc="This game got me hooked from the very start. One of the best games I've played in 2026 (when I got my hands on it)."
-                         tabindex="0" role="button" aria-label="Open Hogwarts Legacy details">
-                    <span class="game-row-num">06</span>
-                    <div class="game-row-cover">
-                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/22dd5a52e39a1952e77da2bd4ee49cc2e5e1a972/capsule_616x353_2x.jpg?t=1777939539" alt="">
-                        <div class="game-row-ph" style="--row-color:#d8b52c">◈</div></div>
-                    <div class="game-row-info"><div class="game-row-title">Hogwarts Legacy</div>
-                    <div class="game-rank-row">
-                            <span class="game-badge" style="--card-color:#d8b52c">50+ Hours</span>
-                    </div>
-                    <div class="game-row-sub">This game got me hooked from the very start. · Open World RPG</div></div>
-                    <span class="game-row-arrow">＋</span>
-                </article>
-                <article class="game-row" style="--row-color:#090a10" data-color="#859ac2"
-                         data-time="25+ Hours"
-                         data-genre="Horror"
-                         data-desc="Cool game. Playing it alone is fucking stressfull."
-                         tabindex="0" role="button" aria-label="Open Phasmophobia details">
-                    <span class="game-row-num">07</span>
-                    <div class="game-row-cover">
-                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/ca34091f988664f15ce31b912c210715add2766b/capsule_616x353.jpg?t=1776847215" alt="">
-                        <div class="game-row-ph" style="--row-color:#090a10">◈</div></div>
-                    <div class="game-row-info"><div class="game-row-title">Phasmophobia</div>
-                    <div class="game-rank-row">
-                            <span class="game-badge" style="--card-color:#859ac2">25+ Hours</span>
-                    </div>
-                    <div class="game-row-sub">Cool game · Horror</div></div>
-                    <span class="game-row-arrow">＋</span>
-                </article>
-                <article class="game-row" style="--row-color:#fdfc02"
-                         data-time="25+ Hours"
-                         data-genre="Cyberpunk"
-                         data-desc="The world, the story and the soundtrack - pure peak."
-                         tabindex="0" role="button" aria-label="Open Cyberpunk 2077 details">
-                    <span class="game-row-num">08</span>
-                    <div class="game-row-cover">
-                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/a757b56d2078be8b09a04e2ad531f1fefafaa129/capsule_616x353.jpg?t=1769690377" alt="">
-                        <div class="game-row-ph" style="--row-color:#fdfc02">◈</div></div>
-                    <div class="game-row-info"><div class="game-row-title">Cyberpunk 2077</div>
-                    <div class="game-rank-row">
-                            <span class="game-badge" style="--card-color:#fdfc02">25+ Hours</span>
-                    </div>
-                    <div class="game-row-sub">Hello, Night City! · Cyberpunk</div></div>
-                    <span class="game-row-arrow">＋</span>
-                </article>
-                <article class="game-row" style="--row-color:#486dcc"
-                         data-time="15+ Hours"
-                         data-genre="Adventure"
-                         data-desc="Best story game I've ever played. The lore in DBH is fucking massive and I spent many years reading into it, replaying the game and watching many videos of people exploring the lore. And the soundtrack... I lose my mind. Also - the graphics. I think DBh has the best graphics of all games on Earth, even GTA6 can't compete with it imho."
-                         tabindex="0" role="button" aria-label="Open Detroit: Become Human details">
-                    <span class="game-row-num">09</span>
-                    <div class="game-row-cover">
-                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/capsule_616x353.jpg?t=1667468479" alt="">
-                        <div class="game-row-ph" style="--row-color:#486dcc">◈</div></div>
-                    <div class="game-row-info"><div class="game-row-title">Detroit: Become Human</div>
-                    <div class="game-rank-row">
-                            <span class="game-badge" style="--card-color:#486dcc">15+ Hours</span>
-                    </div>
-                    <div class="game-row-sub">Best story game I've ever played. · Adventure</div></div>
-                    <span class="game-row-arrow">＋</span>
-                </article>
+            <div class="games-list-wrap">
+                <p class="pane-label">Ranked 04 &ndash; 09</p>
+                <div class="games-list">
+                    <article class="game-row"
+                             data-universe-id="5974510967"
+                             data-time="a lot"
+                             data-genre="Survival Horror"
+                             data-desc="when v0.3?"
+                             tabindex="0" role="button" aria-label="Open Darkest Hours details">
+                        <span class="game-row-num">04</span>
+                        <div class="game-row-cover">
+                            <img src="https://tr.rbxcdn.com/180DAY-3c5a6a17fc15f6a6f3a14d4db411a5d6/512/512/Image/Png/noFilter" alt="" onerror="this.style.display='none'">
+                            <div class="game-row-ph">04</div>
+                        </div>
+                        <div class="game-row-info">
+                            <div class="game-row-title">[V0.2 PRE-ALPHA] Darkest Hours</div>
+                            <div class="game-row-sub">when v0.3? &middot; Survival Horror</div>
+                        </div>
+                        <div class="game-row-meta">
+                            <span class="game-badge">a lot</span>
+                            <span class="game-row-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                    </article>
+
+                    <article class="game-row"
+                             data-universe-id="10765841403"
+                             data-time="a lot"
+                             data-genre="Survival Horror"
+                             data-desc="Amazing stress-horror game, love it."
+                             tabindex="0" role="button" aria-label="Open Steal or Die details">
+                        <span class="game-row-num">05</span>
+                        <div class="game-row-cover">
+                            <img src="https://tr.rbxcdn.com/180DAY-eb678991a5190a55d7eff0e51142318a/512/512/Image/Png/noFilter" alt="" onerror="this.style.display='none'">
+                            <div class="game-row-ph">05</div>
+                        </div>
+                        <div class="game-row-info">
+                            <div class="game-row-title">[🎅KRAMPUS!] Steal Or Die 🎄</div>
+                            <div class="game-row-sub">Escape or BE the monster &middot; Survival Horror</div>
+                        </div>
+                        <div class="game-row-meta">
+                            <span class="game-badge">a lot</span>
+                            <span class="game-row-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                    </article>
+
+                    <article class="game-row"
+                             data-time="630+ Hours"
+                             data-genre="Simulation"
+                             data-desc="Niche but cool. Been playing this masterpiece since 2018 (a bit after release) and I spent so much time in it. I don't even know why House Flipper is my most favorite simulator game but it is."
+                             tabindex="0" role="button" aria-label="Open House Flipper Franchise details">
+                        <span class="game-row-num">06</span>
+                        <div class="game-row-cover">
+                            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1190970/a21c39496d6abc69cba4fd9ad78ab489b3f3b115/capsule_616x353_2x.jpg?t=1775768448" alt="" onerror="this.style.display='none'">
+                            <div class="game-row-ph">06</div>
+                        </div>
+                        <div class="game-row-info">
+                            <div class="game-row-title">House Flipper Franchise</div>
+                            <div class="game-row-sub">Niche but cool &middot; Simulation</div>
+                        </div>
+                        <div class="game-row-meta">
+                            <span class="game-badge">630+ Hours</span>
+                            <span class="game-row-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                    </article>
+
+                    <article class="game-row"
+                             data-time="30+ Hours"
+                             data-genre="Survival"
+                             data-desc="Amazing game. My thalassophobia makes this game so fucking scary sometimes. Sound Design in this one is even better than in Subnautica 1."
+                             tabindex="0" role="button" aria-label="Open Subnautica 2 details">
+                        <span class="game-row-num">07</span>
+                        <div class="game-row-cover">
+                            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1962700/ceed43f5d774d84a5578eccaaec6842cb9591667/capsule_616x353_2x.jpg?t=1785967256" alt="" onerror="this.style.display='none'">
+                            <div class="game-row-ph">07</div>
+                        </div>
+                        <div class="game-row-info">
+                            <div class="game-row-title">Subnautica 2</div>
+                            <div class="game-row-sub">Amazing game &middot; Survival</div>
+                        </div>
+                        <div class="game-row-meta">
+                            <span class="game-badge">30+ Hours</span>
+                            <span class="game-row-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                    </article>
+
+                    <article class="game-row"
+                             data-time="100+ Hours"
+                             data-genre="Adventure"
+                             data-desc="All HN games are amazing. Been playing them since Alpha 2. And for now - HN2 has the best atmosphere of all HN games, that autumn feel is amazing. And when I play HN3 testing versions they have even better atmosphere."
+                             tabindex="0" role="button" aria-label="Open Hello Neighbor Franchise details">
+                        <span class="game-row-num">08</span>
+                        <div class="game-row-cover">
+                            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2789680/a123133219224dbdbc997e8c42faa95ca6ed0a2b/capsule_616x353_2x.jpg?t=1776438541" alt="" onerror="this.style.display='none'">
+                            <div class="game-row-ph">08</div>
+                        </div>
+                        <div class="game-row-info">
+                            <div class="game-row-title">Hello Neighbor Franchise</div>
+                            <div class="game-row-sub">All HN games are amazing &middot; Adventure</div>
+                        </div>
+                        <div class="game-row-meta">
+                            <span class="game-badge">100+ Hours</span>
+                            <span class="game-row-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                    </article>
+
+                    <article class="game-row"
+                             data-time="25+ Hours"
+                             data-genre="Horror"
+                             data-desc="Cool game. Playing it alone is fucking stressfull."
+                             tabindex="0" role="button" aria-label="Open Phasmophobia details">
+                        <span class="game-row-num">09</span>
+                        <div class="game-row-cover">
+                            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/ca34091f988664f15ce31b912c210715add2766b/capsule_616x353.jpg?t=1776847215" alt="" onerror="this.style.display='none'">
+                            <div class="game-row-ph">09</div>
+                        </div>
+                        <div class="game-row-info">
+                            <div class="game-row-title">Phasmophobia</div>
+                            <div class="game-row-sub">Cool game &middot; Horror</div>
+                        </div>
+                        <div class="game-row-meta">
+                            <span class="game-badge">25+ Hours</span>
+                            <span class="game-row-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                    </article>
+                </div>
             </div>
-
-            <!-- ── DESTINY 2 EXCLUSIVE SPOTLIGHT ── -->
-            <article class="d2-spotlight top-pick reveal" style="--card-color:#698dad"
-                     data-time="1500+ Hours"
-                     data-genre="First-Person Shooter · Looter Shooter"
-                     data-desc="Best game I've ever played. I absolutely love it. I'll keep loving it no matter what. The lore - endless, this game is actually the only one in which I actually explore the lore this deep. The graphics and game desing are amazing too, for me at least. The soundtrack - no words can describe it enough, it is an absolute masterpiece. My love for Destiny is endless."
-                     tabindex="0" role="button" aria-label="Open Destiny 2 details">
-                <div class="d2-cover">
-                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1085660/5135b68cc0abc626b0104bf4b7f7934a5b0a5a26/capsule_616x353_2x.jpg?t=1781045588" alt="Destiny 2">
-                    <div class="d2-cover-fade"></div>
-                </div>
-                <div class="d2-body">
-                    <div class="d2-eyebrow">
-                        <span class="d2-eyebrow-line"></span>
-                        <span>Exclusive Spotlight</span>
-                        <span class="d2-exclusive-badge">1500+ hours</span>
-                    </div>
-                    <div class="d2-title">Destiny 2</div>
-                    <div class="d2-sub">Best game I've ever played. I absolutely love it despite what Bungie did to it. There's nothing else like it.</div>
-                    <div class="d2-tags">
-                        <span class="d2-tag">First-Person Shooter</span>
-                        <span class="d2-tag">Looter Shooter</span>
-                        <span class="d2-tag">MMO</span>
-                        <span class="d2-tag">Sci-Fi</span>
-                    </div>
-                    <span class="d2-link">Open details ＋</span>
-                </div>
-            </article>
-
         </section>
 
-    </div>
+        <!-- ── DESTINY 2 EXCLUSIVE SPOTLIGHT SHELL ── -->
+        <article class="shell d2-spotlight"
+                 data-time="1500+ Hours"
+                 data-genre="First-Person Shooter · Looter Shooter"
+                 data-desc="Best game I've ever played. I absolutely love it. I'll keep loving it no matter what. The lore - endless, this game is actually the only one in which I actually explore the lore this deep. The graphics and game desing are amazing too, for me at least. The soundtrack - no words can describe it enough, it is an absolute masterpiece. My love for Destiny is endless."
+                 tabindex="0" role="button" aria-label="Open Destiny 2 details">
+            <span class="corner-tl" aria-hidden="true"></span>
+            <span class="corner-tr" aria-hidden="true"></span>
+            <span class="corner-bl" aria-hidden="true"></span>
+            <span class="corner-br" aria-hidden="true"></span>
 
-    <footer class="footnote reveal">
+            <div class="shell-bar">
+                <span class="status-badge">
+                    <span class="status-sq" aria-hidden="true"></span>
+                    Exclusive Spotlight
+                </span>
+                <span>1500+ Hours</span>
+            </div>
+
+            <div class="d2-split">
+                <div class="d2-cover">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1085660/5135b68cc0abc626b0104bf4b7f7934a5b0a5a26/capsule_616x353_2x.jpg?t=1781045588" alt="Destiny 2">
+                </div>
+                <div class="d2-body">
+                    <div>
+                        <h3 class="d2-title">Destiny 2</h3>
+                        <p class="d2-sub">Best game I've ever played. I absolutely love it despite what Bungie did to it. There's nothing else like it.</p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">First-Person Shooter</span>
+                        <span class="tag">Looter Shooter</span>
+                        <span class="tag">MMO</span>
+                        <span class="tag">Sci-Fi</span>
+                    </div>
+                    <span class="btn-primary">
+                        <span>Open details</span>
+                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                    </span>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footnote">
         <div class="footnote-inner">
-            <span class="footnote-icon">✦</span>
+            <span class="footnote-mark" aria-hidden="true"></span>
             <p class="footnote-text">
                 This entire website was designed and coded with the help of
-                <strong><a>some AI models</a></strong>.
+                <strong>some AI models</strong>.
                 Most of the thing were done by me anyways
             </p>
         </div>
     </footer>
 
-    <!-- ══ GAME DETAIL POPUP (content filled from the clicked item's data) ══ -->
+    <!-- ══ GAME DETAIL POPUP ══ -->
     <div class="gmodal-backdrop" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
         <div class="gmodal" id="gameModalCard">
-            <div class="gmodal-bg" id="gmBg"></div>
-            <div class="gmodal-dim"></div>
+            <span class="corner-tl" aria-hidden="true"></span>
+            <span class="corner-tr" aria-hidden="true"></span>
+            <span class="corner-bl" aria-hidden="true"></span>
+            <span class="corner-br" aria-hidden="true"></span>
+
+            <div class="gmodal-bar">
+                <span class="status-badge">
+                    <span class="status-sq" aria-hidden="true"></span>
+                    Game Details
+                </span>
+                <button class="gmodal-close" id="gmClose" type="button" aria-label="Close">
+                    <span>Close</span>
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
             <div class="gmodal-scroll" id="gmScroll">
                 <div class="gmodal-hero" id="gmHero">
                     <img id="gmImg" alt="">
-                    <div class="gmodal-hero-fade"></div>
                 </div>
-                <div class="gmodal-body">
-                    <div class="gmodal-head">
-                        <div>
-                            <p class="gmodal-label"><span></span>Game details</p>
-                            <h2 class="gmodal-title" id="gmTitle"></h2>
-                        </div>
-                        <button class="gmodal-close" id="gmClose" type="button" aria-label="Close">
-                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
-                        </button>
+                <div class="gmodal-head">
+                    <h2 class="gmodal-title" id="gmTitle"></h2>
+                </div>
+                <div class="gmodal-meta">
+                    <div class="gmodal-meta-item">
+                        <span class="gmodal-meta-label">Time played</span>
+                        <span class="gmodal-meta-value" id="gmTime"></span>
                     </div>
-                    <div class="gmodal-meta">
-                        <div class="gmodal-meta-item">
-                            <span class="gmodal-meta-label">Time played</span>
-                            <span class="gmodal-meta-value" id="gmTime"></span>
-                        </div>
-                        <div class="gmodal-meta-item">
-                            <span class="gmodal-meta-label">Genre</span>
-                            <span class="gmodal-meta-value" id="gmGenre"></span>
-                        </div>
+                    <div class="gmodal-meta-item">
+                        <span class="gmodal-meta-label">Genre</span>
+                        <span class="gmodal-meta-value" id="gmGenre"></span>
                     </div>
+                </div>
+                <div class="gmodal-note-wrap">
+                    <p class="pane-label">Notes</p>
                     <div class="gmodal-note" id="gmNote" tabindex="0"></div>
                 </div>
             </div>
@@ -766,69 +1555,7 @@
 
     <script>
     (() => {
-        // ── Scroll reveal ──
-        const revealEls = document.querySelectorAll('.reveal');
-        const obs = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-                if (!e.isIntersecting) return;
-                const idx = [...revealEls].indexOf(e.target);
-                setTimeout(() => e.target.classList.add('visible'), idx * 80);
-                obs.unobserve(e.target);
-            });
-        }, { threshold: 0.06 });
-        revealEls.forEach(el => obs.observe(el));
-
-        // ── Star glint: inject animated stars into .top-pick elements ──
-        // Each star gets a random position, size, color, delay, and duration.
-        // Color matches the element's accent color (--item-color or --card-color).
-        const STAR_COUNT = 6;
-
-        document.querySelectorAll('.top-pick').forEach(el => {
-            // resolve accent color from CSS var
-            const style    = getComputedStyle(el);
-            const color    = el.style.getPropertyValue('--card-color')
-                          || el.dataset.color
-                          || style.getPropertyValue('--item-color').trim()
-                          || 'rgba(255,255,255,0.9)';
-
-            const wrapper  = document.createElement('span');
-            wrapper.className = 'stars';
-
-            for (let i = 0; i < STAR_COUNT; i++) {
-                const star = document.createElement('i');
-                const size  = 4 + Math.random() * 5;        // 4–9px
-                const x     = 5 + Math.random() * 88;       // 5–93% from left
-                const y     = 5 + Math.random() * 88;       // 5–93% from top
-                const dur   = 2.2 + Math.random() * 2.4;    // 2.2–4.6s cycle
-                const delay = Math.random() * -4;            // stagger immediately
-
-                star.style.cssText = [
-                    `--sz:${size}px`,
-                    `--dur:${dur}s`,
-                    `--delay:${delay}s`,
-                    `--star-color:${color}`,
-                    `left:${x}%`,
-                    `top:${y}%`,
-                ].join(';');
-
-                star.addEventListener('animationiteration', () => {
-                    star.style.left = (5 + Math.random() * 88) + '%';
-                    star.style.top  = (5 + Math.random() * 88) + '%';
-                });
-
-                wrapper.appendChild(star);
-            }
-
-            el.appendChild(wrapper);
-        });
-
-        // ── Game detail popup ──
-        // One shared dialog, filled from the clicked item's data attributes.
-        // Title falls back to the item's own title element; image falls back
-        // to the item's cover <img>. Time, genre and text are never scraped.
         const gameModal  = document.getElementById('gameModal');
-        const gameCardEl = document.getElementById('gameModalCard');
-        const gameBg     = document.getElementById('gmBg');
         const gameScroll = document.getElementById('gmScroll');
         const gameHero   = document.getElementById('gmHero');
         const gameImg    = document.getElementById('gmImg');
@@ -854,15 +1581,8 @@
         }
 
         function openGamePopup(el) {
-            const accent = el.dataset.color
-                        || el.style.getPropertyValue('--card-color').trim()
-                        || el.style.getPropertyValue('--row-color').trim()
-                        || 'var(--duo-a)';
-            const image  = itemImage(el);
-            const title  = itemTitle(el);
-
-            gameCardEl.style.setProperty('--g-color', accent);
-            gameBg.style.setProperty('--gmodal-img', image ? `url("${image}")` : 'none');
+            const image = itemImage(el);
+            const title = itemTitle(el);
 
             if (image) {
                 gameImg.src = image;
@@ -909,6 +1629,88 @@
             if (e.key === 'Escape' && gameModal.classList.contains('open')) closeGamePopup();
         });
 
+        // ── ROBLOX LIVE SYNC ──
+        // Fetches each Roblox game's name and icon by universeID on page refresh
+        async function fetchRobloxData(universeIds) {
+            if (!universeIds.length) return { games: [], icons: [] };
+            const idsParam = universeIds.join(',');
+
+            async function getJson(url) {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            }
+
+            // Primary: RoProxy (CORS-enabled proxy for client-side Roblox APIs)
+            try {
+                const [gamesRes, iconsRes] = await Promise.all([
+                    getJson(`https://games.roproxy.com/v1/games?universeIds=${idsParam}`),
+                    getJson(`https://thumbnails.roproxy.com/v1/games/icons?universeIds=${idsParam}&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false`)
+                ]);
+                return {
+                    games: Array.isArray(gamesRes?.data) ? gamesRes.data : [],
+                    icons: Array.isArray(iconsRes?.data) ? iconsRes.data : []
+                };
+            } catch (proxyErr) {
+                // Fallback: direct Roblox endpoints (if proxy is unavailable)
+                try {
+                    const [gamesRes, iconsRes] = await Promise.all([
+                        getJson(`https://games.roblox.com/v1/games?universeIds=${idsParam}`),
+                        getJson(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${idsParam}&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false`)
+                    ]);
+                    return {
+                        games: Array.isArray(gamesRes?.data) ? gamesRes.data : [],
+                        icons: Array.isArray(iconsRes?.data) ? iconsRes.data : []
+                    };
+                } catch (fallbackErr) {
+                    console.warn('Roblox API sync failed:', fallbackErr);
+                    return { games: [], icons: [] };
+                }
+            }
+        }
+
+        async function syncRobloxCards() {
+            const cards = document.querySelectorAll('[data-universe-id]');
+            if (!cards.length) return;
+
+            const universeIds = [...new Set(
+                [...cards].map(el => el.dataset.universeId.trim()).filter(Boolean)
+            )];
+
+            const { games, icons } = await fetchRobloxData(universeIds);
+
+            cards.forEach(el => {
+                const uId = String(el.dataset.universeId).trim();
+                const game = games.find(g => String(g.id) === uId);
+                const icon = icons.find(i => String(i.targetId) === uId && i.imageUrl);
+
+                if (game && game.name) {
+                    el.dataset.title = game.name;
+                    el.setAttribute('aria-label', `Open ${game.name} details`);
+                    const titleEl = el.querySelector('.game-title, .game-row-title');
+                    if (titleEl) titleEl.textContent = game.name;
+                }
+
+                if (icon && icon.imageUrl) {
+                    el.dataset.img = icon.imageUrl;
+                    const img = el.querySelector('img');
+                    if (img) {
+                        img.src = icon.imageUrl;
+                        img.style.display = '';
+                    }
+                }
+
+                if (lastGameItem === el) {
+                    if (game && game.name) gameTitle.textContent = game.name;
+                    if (icon && icon.imageUrl) {
+                        gameImg.src = icon.imageUrl;
+                        gameImg.alt = game?.name || itemTitle(el);
+                    }
+                }
+            });
+        }
+
+        syncRobloxCards();
     })();
     </script>
 </body>
